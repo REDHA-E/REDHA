@@ -38,24 +38,30 @@ const ok=o=>{if(!o||typeof o!=='object'||!SV[o.svc])return null;const a={};for(c
 window.claude?.hot?.snapshot?.(()=>S);
 const ans=()=>S.a[S.svc]||(S.a[S.svc]={});
 
+/* on our own hosting each section has a real address (/print), so a search engine can list it; elsewhere it is #print */
+const PG=document.documentElement.hasAttribute('data-pages'),TT=PG&&document.title.split('|').pop().trim(),KN=k=>k==='home'||!!SV[k]||['work','order','check','faq'].includes(k),U=k=>PG?(k==='home'?'./':k):'#'+k;
+const NM={work:'شغلنا',order:'الطلب',check:'افحص ملف 3D',faq:'أسئلة تتكرر'};
+function here(){const h=location.hash.slice(1);if(!PG)return h;if(h&&KN(h)){history.replaceState(null,'',new URL(U(h),document.baseURI));return h}const p=location.pathname.slice(new URL(document.baseURI).pathname.length).split('/')[0].replace(/\.html$/,'');return KN(p)?p:'home'}
+function go(k){if(!PG){if(location.hash==='#'+k)route();else location.hash=k;return}const u=new URL(U(k),document.baseURI);if(u.pathname!==location.pathname)history.pushState(null,'',u);route()}
+if(PG){addEventListener('popstate',()=>route());document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target)return;const u=new URL(a.href),b=new URL(document.baseURI);if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return;const k=u.pathname.slice(b.pathname.length).replace(/(\.html|\/)$/,'')||'home';if(KN(k)){e.preventDefault();go(k)}})}
 /* ---- pages: one address each ---- */
 const pos={'uno1.jpg':'50% 0%','uno2.jpg':'50% 100%'};
 const pics=l=>l.map(([f,n,p])=>`<figure>${f.endsWith('mp4')?`<div class="vid"><video src="img/${f}" poster="img/printer.jpg" muted loop playsinline preload="none"></video><button type="button">شغّل المقطع</button></div>`:`<img src="img/${f}" alt="${n}" loading="lazy"${pos[f]?` style="object-position:${pos[f]}"`:''}>`}<figcaption><b>${n}</b><span>${/^[A-Z]/.test(p)?`<bdi>${p}</bdi>`:p}</span></figcaption></figure>`).join('');
-$('boxes').innerHTML=Object.entries(SV).map(([k,v])=>`<a href="#${k}"><img src="img/s-${k}.webp" alt=""><div><h2>${v.n}</h2><p>${v.s}</p></div></a>`).join('');
-$('tabs').innerHTML=Object.entries(SV).map(([k,v])=>`<a href="#${k}" data-t="${k}">${v.n}</a>`).join('');$('ph').innerHTML=pics(WK);
+$('boxes').innerHTML=Object.entries(SV).map(([k,v])=>`<a href="${U(k)}"><img src="img/s-${k}.webp" alt=""><div><h2>${v.n}</h2><p>${v.s}</p></div></a>`).join('');
+$('tabs').innerHTML=Object.entries(SV).map(([k,v])=>`<a href="${U(k)}" data-t="${k}">${v.n}</a>`).join('');$('ph').innerHTML=pics(WK);
 document.addEventListener('click',e=>{const b=e.target.closest('.vid button');if(!b)return;const v=b.previousElementSibling;if(v.paused){v.play().catch(()=>{});b.textContent='وقّف'}else{v.pause();b.textContent='شغّل المقطع'}});
 let scene=null,cur='';
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-function detail(k){const v=SV[k];cur=k;$('dT').textContent=v.n;$('dP').textContent=v.p;$('dDo').innerHTML=li(v.do);$('dNeed').innerHTML=li(v.need);$('dStep').innerHTML=v.step.map(x=>`<li><span>${x}</span></li>`).join('');$('dMat').hidden=!v.mat;$('dSim').hidden=!v.sim;$('dTip').hidden=k!=='print';$('dBat').hidden=k!=='pcb';$('dBox').hidden=k!=='design';$('dWeb').hidden=k!=='web';$('dEx').hidden=!v.ex;$('dPics').className='pics'+(v.ex?.length===4?' four':'');$('dPics').innerHTML=v.ex?pics(v.ex):'';$('glP').src=`img/s-${k}.webp`;
+function detail(k){const v=SV[k];cur=k;$('dT').textContent=v.n;$('dP').textContent=v.p;$('dDo').innerHTML=li(v.do);$('dNeed').innerHTML=li(v.need);$('dStep').innerHTML=v.step.map(x=>`<li><span>${x}</span></li>`).join('');$('dMat').hidden=!v.mat;$('dSim').hidden=!v.sim;$('dTip').hidden=k!=='print';$('dBat').hidden=k!=='pcb';$('dBox').hidden=k!=='design';$('dDir').hidden=k!=='print';$('dBrd').hidden=k!=='pcb';$('dWeb').hidden=k!=='web';$('dEx').hidden=!v.ex;$('dPics').className='pics'+(v.ex?.length===4?' four':'');$('dPics').innerHTML=v.ex?pics(v.ex):'';$('glP').src=`img/s-${k}.webp`;
  for(const t of $('tabs').children){if(t.dataset.t===k){t.setAttribute('aria-current','page');$('tabs').scrollLeft+=t.getBoundingClientRect().left-$('tabs').getBoundingClientRect().left-($('tabs').clientWidth-t.offsetWidth)/2}else t.removeAttribute('aria-current')}
  if(v.sim){bridge();fiber()}play()}
 function play(){if(scene&&cur)scene.show(cur).then(()=>$('gl').classList.add('on')).catch(()=>{});else if(!scene&&window.iqReady&&cur)boot()}
 function boot(){try{scene=iqScene($('gl'));window.iqS=scene;play()}catch(e){scene=null;$('gl').querySelector('canvas')?.remove();window.iqReady=0}}
 window.iq3d=()=>{const s=document.createElement('script');s.src='scene.js';s.onload=()=>{window.iqReady=1;play()};document.body.append(s)};
 {const t=document.createElement('script');t.src='lib/three.min.js';t.onload=()=>{iq3d();dispatchEvent(new Event('iq3d'))};document.body.append(t)}
-function route(first){const h=location.hash.slice(1),v=SV[h]?'svc':['work','order','check','faq'].includes(h)?h:'home';for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;for(const a of document.querySelectorAll('[data-nav]'))a.dataset.nav===(v==='svc'?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- if(v==='svc'){if(!first||S.svc==='design'&&!Object.keys(S.a).length)S.svc=h;detail(h)}else cur='';window.dispatchEvent(new CustomEvent('iqview',{detail:v}));if(v==='order'){form();out()}if(first!==true){scrollTo(0,0);document.querySelector(`[data-view=${v}] h1`).focus({preventScroll:true})}}
-addEventListener('hashchange',()=>route());
+function route(first){const h=here(),v=SV[h]?'svc':['work','order','check','faq'].includes(h)?h:'home';for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;for(const a of document.querySelectorAll('[data-nav]'))a.dataset.nav===(v==='svc'?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ if(v==='svc'){if(!first||S.svc==='design'&&!Object.keys(S.a).length)S.svc=h;detail(h)}else cur='';window.dispatchEvent(new CustomEvent('iqview',{detail:v}));if(v==='order'){form();out()}if(PG&&first!==true)document.title=(h==='home'||!KN(h)?'':(SV[h]?.n||NM[h])+' | ')+TT;if(first!==true){scrollTo(0,0);document.querySelector(`[data-view=${v}] h1`).focus({preventScroll:true})}}
+if(!PG)addEventListener('hashchange',()=>route());else addEventListener('hashchange',()=>{if(KN(location.hash.slice(1)))route()});
 
 /* ---- order form ---- */
 const chips=(id,opts,val,multi)=>`<div class="ch" data-q="${id}"${multi?' data-m':''}>${opts.map((o,i)=>{const[a,b]=o.split('|');return`<button type="button" id="q-${id}-${i}" data-v="${a}" aria-pressed="${multi?(val||[]).includes(a):val===a}">${/^[A-Z]/.test(a)?`<bdi>${a}</bdi>`:a}${b?`<small>${b}</small>`:''}</button>`}).join('')}</div>`;
@@ -121,7 +127,7 @@ for(const i of['fD','fC','fW'])$(i).oninput=fiber;
 
 let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{bridge();fiber()})});
 /* ---- what the adviser may use ---- */
-window.iqSite={get file(){return S.file},set file(f){S.file=f&&{...f,name:tidy(f.name,80)};save()},get bot(){return S.bot},set bot(b){S.bot=b;save()},section:()=>cur?[cur,SV[cur].n]:null,name:k=>SV[k].n,fill(k,x,tip){S.svc=k;S.a[k]={...x};const own=S.note.split('\n').filter(l=>!l.startsWith('نبضة:')).join('\n').trim();S.note=[own,tip&&'نبضة: '+tip].filter(Boolean).join('\n');save();if(location.hash==='#order')route();else location.hash='order'}};
+window.iqSite={get file(){return S.file},set file(f){S.file=f&&{...f,name:tidy(f.name,80)};save()},get bot(){return S.bot},set bot(b){S.bot=b;save()},section:()=>cur?[cur,SV[cur].n]:null,name:k=>SV[k].n,fill(k,x,tip){S.svc=k;S.a[k]={...x};const own=S.note.split('\n').filter(l=>!l.startsWith('نبضة:')).join('\n').trim();S.note=[own,tip&&'نبضة: '+tip].filter(Boolean).join('\n');save();go('order')},go,box(w,d,h){window.dispatchEvent(new CustomEvent('iqbox',{detail:[w,d,h]}));go('design');$('dBox').scrollIntoView({block:'start'})}};
 /* ---- start ---- */
 function start(d){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}S=ok(d)||ok(o)||S;route(true);window.iqNabda?.boot();window.dispatchEvent(new Event('iqstart'))}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
