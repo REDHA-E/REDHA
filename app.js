@@ -57,13 +57,16 @@ function tool(id){if(!cur||!GR[cur].tools.some(t=>t[0]===id))return;TL[cur]=id;f
 $('dTl').onclick=e=>{const b=e.target.closest('[data-tool]');if(b)tool(b.dataset.tool)};
 function detail(k){const v=GR[k];cur=k;$('dT').textContent=v.n;$('dP').textContent=v.p;$('dDo').innerHTML=li(v.do);$('dNeed').innerHTML=li(v.need);$('dStep').innerHTML=v.step.map(x=>`<li><span>${x}</span></li>`).join('');$('dEx').hidden=!v.ex;$('dPics').className='pics'+(v.ex?.length===4?' four':'');$('dPics').innerHTML=v.ex?pics(v.ex):'';$('glP').src=`img/s-${k}.webp`;
  $('dTl').innerHTML=v.tools.map(([id,n])=>`<button type="button" data-tool="${id}">${n}</button>`).join('')+(k==='print'?`<a href="${U('check')}">افحص ملف 3D</a>`:'');tool(TL[k]||v.tools[0][0]);
- for(const t of $('tabs').children)t.dataset.t===k?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');play()}
-function play(){if(scene&&cur)scene.show(cur).then(()=>$('gl').classList.add('on')).catch(()=>{});else if(!scene&&window.iqReady&&cur)boot()}
-function boot(){try{scene=iqScene($('gl'));window.iqS=scene;play()}catch(e){scene=null;$('gl').querySelector('canvas')?.remove();window.iqReady=0}}
+ for(const t of $('tabs').children)t.dataset.t===k?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');film();play()}
+/* the board section shows a clip of a real board, the simulators section runs live ones; printing keeps the printer */
+function film(){const on=cur==='pcb',b=$('glV'),v=b.firstElementChild;$('gl').classList.toggle('film',on||cur==='sim');window.iqHero?.show(cur==='sim');$('gl').setAttribute('aria-label',on?'مقطع لوحة إلكترونية':cur==='sim'?'محاكيات حية تجربها بنفسك':'طابعة ثلاثية الأبعاد تطبع مثال من هذا القسم');b.hidden=!on;
+ const t=x=>b.lastElementChild.textContent=x?'وقّف':'شغّل المقطع';if(!on){v.pause();return t(0)}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().then(()=>t(1)).catch(()=>t(0))}
+function play(){if(cur==='pcb'||cur==='sim')return;if(scene&&cur)scene.show(cur).then(()=>$('gl').classList.add('on')).catch(()=>{});else if(!scene&&window.iqReady&&cur)boot()}
+function boot(){try{scene=iqScene($('gl'));window.iqS=scene;play()}catch(e){scene=null;$('gl').querySelector(':scope>canvas')?.remove();window.iqReady=0}}
 window.iq3d=()=>{const s=document.createElement('script');s.src='scene.js';s.onload=()=>{window.iqReady=1;play()};document.body.append(s)};
 {const t=document.createElement('script');t.src='lib/three.min.js';t.onload=()=>{iq3d();dispatchEvent(new Event('iq3d'))};document.body.append(t)}
 function route(first){const h0=here(),h=OLD[h0]||h0,v=GR[h]?'svc':['work','order','check','faq'].includes(h)?h:'home';for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;for(const a of document.querySelectorAll('[data-nav]'))a.dataset.nav===(v==='svc'?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- if(v==='svc'){if(!GR[h].k.includes(S.svc)||OLD[h0])S.svc=SV[h0]&&OLD[h0]?h0:GR[h].k[0];detail(h)}else cur='';window.dispatchEvent(new CustomEvent('iqview',{detail:v}));if(v==='order'){form();out()}if(PG&&first!==true)document.title=(h==='home'||!KN(h)?'':(GR[h]?.n||NM[h])+' | ')+TT;if(first!==true){scrollTo(0,0);document.querySelector(`[data-view=${v}] h1`).focus({preventScroll:true})}}
+ if(v==='svc'){if(!GR[h].k.includes(S.svc)||OLD[h0])S.svc=SV[h0]&&OLD[h0]?h0:GR[h].k[0];detail(h)}else{cur='';film()}window.dispatchEvent(new CustomEvent('iqview',{detail:v}));if(v==='order'){form();out()}if(PG&&first!==true)document.title=(h==='home'||!KN(h)?'':(GR[h]?.n||NM[h])+' | ')+TT;if(first!==true){scrollTo(0,0);document.querySelector(`[data-view=${v}] h1`).focus({preventScroll:true})}}
 if(!PG)addEventListener('hashchange',()=>route());else addEventListener('hashchange',()=>{if(KN(location.hash.slice(1)))route()});
 
 /* ---- order form ---- */
@@ -130,7 +133,10 @@ for(const i of['fD','fC','fW'])$(i).oninput=fiber;
 
 let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{bridge();fiber()})});
 /* ---- what the adviser may use ---- */
-window.iqSite={get file(){return S.file},set file(f){S.file=f&&{...f,name:tidy(f.name,80)};save()},get bot(){return S.bot},set bot(b){S.bot=b;save()},section:()=>cur?[cur,GR[cur].n]:null,name:k=>SV[k].n,fill(k,x,tip){S.svc=k;S.a[k]={...x};const own=S.note.split('\n').filter(l=>!l.startsWith('نبضة:')).join('\n').trim();S.note=[own,tip&&'نبضة: '+tip].filter(Boolean).join('\n');save();go('order')},go,box(w,d,h){window.dispatchEvent(new CustomEvent('iqbox',{detail:[w,d,h]}));go('print');tool('dBox');$('dBox').scrollIntoView({block:'start'})}};
+window.iqSite={get file(){return S.file},set file(f){S.file=f&&{...f,name:tidy(f.name,80)};save()},get bot(){return S.bot},set bot(b){S.bot=b;save()},section:()=>cur?[cur,GR[cur].n]:null,name:k=>SV[k].n,fill(k,x,tip){S.svc=k;S.a[k]={...x};const own=S.note.split('\n').filter(l=>!l.startsWith('نبضة:')).join('\n').trim();S.note=[own,tip&&'نبضة: '+tip].filter(Boolean).join('\n');save();go('order')},go,fiber:fiberMath,
+ /* open a tool on its page, with the numbers already in it */
+ open(id,v){const g=Object.keys(GR).find(k=>GR[k].tools.some(t=>t[0]===id));go(g||id);if(!g)return;tool(id);if(v?.spl&&SPL[v.spl])spl=+v.spl;for(const k in v||{}){const e=/^[kfx][A-Z]$/.test(k)&&$(k);if(e){e.value=v[k];e.dispatchEvent(new Event('input'))}}const e=$(v?.fD?'fiber':id);e.scrollIntoView({block:v?.fD?'center':'start'})},
+ ask(q){S.note=[S.note,'سؤال: '+tidy(q,200)].filter(Boolean).join('\n').slice(0,600);save()},box(w,d,h){window.dispatchEvent(new CustomEvent('iqbox',{detail:[w,d,h]}));go('print');tool('dBox');$('dBox').scrollIntoView({block:'start'})}};
 /* ---- start ---- */
 function start(d){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}S=ok(d)||ok(o)||S;route(true);window.iqNabda?.boot();window.dispatchEvent(new Event('iqstart'))}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
