@@ -47,7 +47,12 @@ if(PG){addEventListener('popstate',()=>route());document.addEventListener('click
 /* ---- pages: one address each ---- */
 const pos={'uno1.jpg':'50% 0%','uno2.jpg':'50% 100%'};
 const pics=l=>l.map(([f,n,p])=>`<figure>${f.endsWith('mp4')?`<div class="vid"><video src="img/${f}" poster="img/printer.jpg" muted loop playsinline preload="none"></video><button type="button">شغّل المقطع</button></div>`:`<img src="img/${f}" alt="${n}" loading="lazy"${pos[f]?` style="object-position:${pos[f]}"`:''}>`}<figcaption><b>${n}</b><span>${/^[A-Z]/.test(p)?`<bdi>${p}</bdi>`:p}</span></figcaption></figure>`).join('');
-$('boxes').innerHTML=Object.entries(GR).map(([k,v])=>`<a href="${U(k)}"><img src="img/s-${k}.webp" alt=""><div><h2>${v.n}</h2><p>${v.s}</p></div></a>`).join('');
+/* the printing card: two twisted abstract forms, built layer by layer like a print */
+function art(){const form=(cx,by,H,R,n,tw,ph,N,lo,hi)=>{const M=60,col=s=>`rgb(${lo.map((a,i)=>Math.round(a+(hi[i]-a)*s)).join()})`,ring=i=>{const t=i/N,q=R*(.78+.22*Math.cos(t*2*Math.PI));return Array.from({length:M},(_,j)=>{const a=j/M*2*Math.PI,r=q*(1+.2*Math.cos(n*(a-ph-tw*t)));return[r*Math.cos(a),r*Math.sin(a)]})},at=(p,i)=>(cx+p[0]).toFixed(1)+' '+(by-H*i/N+p[1]*.36).toFixed(1);let o='',A=ring(0);
+ for(let i=0;i<N;i++){const B=ring(i+1),D={};for(let j=0;j<M;j++){const k=(j+1)%M,dx=A[k][0]-A[j][0],dy=A[k][1]-A[j][1],l=Math.hypot(dx,dy)||1,nx=dy/l,ny=-dx/l;if(ny<-.2)continue;const s=Math.max(0,Math.min(10,Math.round((.42+.5*(ny*.75-nx*.65)-(i%2?.12:0))*10)));D[s]=(D[s]||'')+`M${at(A[j],i)}L${at(A[k],i)}L${at(B[k],i+1)}L${at(B[j],i+1)}Z`}
+  for(const s in D)o+=`<path d="${D[s]}" fill="${col(s/10)}" stroke="${col(s/10)}" stroke-width=".7"/>`;o+=`<path d="M${B.map(p=>at(p,i+1)).join('L')}Z" fill="${col(i===N-1?1:.6)}"/>`;A=B}return o};
+ return`<svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="215" cy="262" rx="162" ry="30" fill="#1D3138" opacity=".14"/>${form(165,245,195,78,3,2.2,.5,34,[14,90,107],[140,195,203])}${form(305,262,90,44,4,-1.5,.3,16,[140,162,170],[246,243,236])}</svg>`}
+$('boxes').innerHTML=Object.entries(GR).map(([k,v])=>`<a href="${U(k)}">${k==='print'?art():`<img src="img/${k==='pcb'?'pcb':'c-'+k}.webp" alt="">`}<div><h2>${v.n}</h2><p>${v.s}</p></div></a>`).join('');
 $('tabs').innerHTML=Object.entries(GR).map(([k,v])=>`<a href="${U(k)}" data-t="${k}">${v.t}</a>`).join('');$('ph').innerHTML=pics(WK);
 document.addEventListener('click',e=>{const b=e.target.closest('.vid button');if(!b)return;const v=b.previousElementSibling;if(v.paused){v.play().catch(()=>{});b.textContent='وقّف'}else{v.pause();b.textContent='شغّل المقطع'}});
 let scene=null,cur='';
