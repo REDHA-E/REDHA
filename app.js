@@ -3,27 +3,27 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 /* ---- the six sections: details for the page, questions for the order ---- */
 const file=['file','عندك ملف جاهز؟','pick',['إي، STL أو STEP أو 3MF','لا، عندي صورة أو رسمة','بس فكرة']],mat=['mat','الخامة','pick',['PLA+|داخل البيت','PETG|شمس ورطوبة','ABS|حرارة أعلى','ما أعرف|نختار لك']],dim=['dim','القياس التقريبي بالملم','dim'],qty=['qty','العدد','num'],col=['col','اللون','text','أبيض، أسود…'],lang=['lang','اللغة','pick',['عربي','إنكليزي','الاثنين']];
 const SV={
-design:{n:'التصميم',s:'من صورة أو رسمة لتصميم 3D على القياس.',p:'عندك فكرة أو قطعة مكسورة؟ نحولها لتصميم 3D على القياس، وتشوفه قبل ما ينطبع.',
- do:['تصميم من صورة أو رسمة باليد','بديل لقطعة مكسورة','علب أجهزة على قياس البورد','تعديل على ملف عندك'],need:['صورة أو رسمة للقطعة','القياسات بالملم','القطعة شنو تسوي ووين تركب'],step:['تدز الفكرة والقياسات','نصمم ونرسل لك الشكل','تراجعه ونعدل عليه','تستلم الملف، أو نطبعه لك'],
- ex:[['case.jpg','علبة جهاز','فتحات تهوية حوالي العلبة'],['p-box.webp','علبة أردوينو UNO','فتحات للمداخل وغطاء ببراغي'],['p-car.webp','هيكل سيارة أردوينو','قاعدتين ومكان لحساس المسافة']],
- q:[['src','من شنو نبدي؟','pick',['صورة','رسمة ويا القياسات','قطعة مكسورة','فكرة']],dim,['use','القطعة شنو تسوي؟','text','تثبت راوتر عالحايط…'],['also','نطبعها هم؟','pick',['إي، تصميم وطباعة','لا، بس الملف']]]},
-print:{n:'الطباعة 3D',s:'قطعة وحدة أو كمية، بثلاث خامات.',p:'دز ملفك ونطبعه. القطعة الوحدة لحد ‎225×225×265‎ ملم، والأكبر نقسمها ونركبها.',mat:1,
- do:['قطع ميكانيكية وحوامل','أجزاء مشاريع التخرج','نفس القطعة بكمية','قطع كبيرة، تنقسم وتتركب'],need:['ملف STL أو STEP أو 3MF، أو صورة إذا ما عندك','اللون والعدد','وين تنستخدم: شمس، حرارة، لو وزن'],step:['نفحص الملف والقياس','نگول لك السعر حسب الوزن والخامة','نطبعها','توصلك، وتدفع عند الاستلام'],
- ex:[['printer.mp4','الطابعة وهي تشتغل','Elegoo Neptune 4 Pro'],['parts.jpg','قطع قبل التركيب','مسننات ومفاصل وقواعد'],['chassis.jpg','هيكل مشروع','مطبوع ومركب']],q:[file,mat,dim,qty,col]},
-product:{n:'منتج معيّن',s:'شي محتاجه وما لگيته بالسوق.',p:'محتاج شي وما لگيته بالسوق؟ وصفه لنا، ونصممه ونطبعه لك.',
- do:['أغراض للبيت والمكتب','قطع غيار','هدايا ومجسمات بأكثر من لون','قطعة وحدة أو كمية'],need:['شنو المنتج وشنو يسوي','صورة لشي قريب منه، إذا عندك','القياس واللون والعدد'],step:['توصف المنتج','نصممه وتشوف الشكل والسعر','نطبعه بعد موافقتك','يوصلك، وتدفع عند الاستلام'],
- ex:[['p-stand.webp','حامل موبايل','تصميم 3D'],['p-comb.webp','منظم أسلاك','تصميم 3D'],['p-desk.webp','منظم مكتب','تصميم 3D'],['p-robot.webp','برغي','روبوت مكتب من تصميمنا']],
- q:[['what','شنو المنتج؟','text','حامل موبايل للسيارة، علبة، مجسم…'],['ref','عندك صورة أو ملف؟','pick',['ملف جاهز','صورة','لا']],dim,qty,col]},
-pcb:{n:'الإلكترونيك',s:'تصميم PCB ومشاريع أردوينو.',p:'تصميم PCB، توصيل أردوينو وحساسات، وعلبة على قياس البورد.',
+design:{n:'تصميم قطعة',q:[['src','من شنو نبدي؟','pick',['صورة','رسمة ويا القياسات','قطعة مكسورة','فكرة']],dim,['use','القطعة شنو تسوي؟','text','تثبت راوتر عالحايط…'],['also','نطبعها هم؟','pick',['إي، تصميم وطباعة','لا، بس الملف']]]},
+print:{n:'طباعة ملف جاهز',q:[file,mat,dim,qty,col]},
+product:{n:'منتج معيّن',q:[['what','شنو المنتج؟','text','حامل موبايل للسيارة، علبة، مجسم…'],['ref','عندك صورة أو ملف؟','pick',['ملف جاهز','صورة','لا']],dim,qty,col]},
+pcb:{n:'تصميم PCB والإلكترونيك',q:[['kind','شنو تحتاج؟','multi',['تصميم PCB','توصيل أردوينو','علبة للبورد']],['parts','القطع والحساسات','text','أردوينو UNO، حساس حرارة…'],['pow','مصدر الطاقة','pick',['بطارية','USB','محول','ما أعرف']]]},
+sim:{n:'محاكي',q:[['topic','موضوع المشروع','text','جسر متحرك، شبكة فايبر…'],['vars','شنو يغيّر المستخدم؟','text','السرعة، الوزن، المسافة…'],lang,['three','شكل العرض','pick',['3D','رسم 2D','ما أعرف']]]},
+web:{n:'موقع',q:[['kind','نوع الموقع','pick',['عرض أعمال','عرض منتجات','صفحة مشروع','شي ثاني']],['show','شنو ينعرض بيه؟','text','أعمالي وتفاصيلها…'],lang,['brand','عندك شعار وألوان؟','pick',['إي','لا، سووه لي']]]}};
+/* ---- the three sections: k lists the kinds of order inside each, tools the things to try on its page ---- */
+const GR={
+pcb:{n:'تصميم PCB والإلكترونيك',t:'PCB وإلكترونيك',s:'بوردات إلكترونية ومشاريع أردوينو.',k:['pcb'],p:'نصمم البورد من فكرتك أو مخططك، ونوصل أردوينو والحساسات، ونطبع علبة على قياسه.',
  do:['تصميم بورد PCB','توصيل أردوينو وحساسات وشاشات','محركات وسيرفو','علبة مطبوعة للبورد'],need:['المشروع شنو يسوي','القطع اللي عندك أو تريدها','مصدر الطاقة: بطارية، USB، لو محول'],step:['تشرح المشروع والقطع','نرسم المخطط وتراجعه','نصمم البورد أو نوصل القطع','نجربه، وبعدها تستلمه'],
- ex:[['uno1.jpg','أردوينو وشاشة','ويا حامل بطاريات'],['uno2.jpg','أردوينو وحساسات','شاشة وحساس حرارة وحساس غاز'],['solar.jpg','لوح شمسي متحرك','قاعدة مطبوعة وأردوينو']],
- q:[['kind','شنو تحتاج؟','multi',['تصميم PCB','توصيل أردوينو','علبة للبورد']],['parts','القطع والحساسات','text','أردوينو UNO، حساس حرارة…'],['pow','مصدر الطاقة','pick',['بطارية','USB','محول','ما أعرف']]]},
-sim:{n:'المحاكيات',s:'صفحة تحرّك بيها الأرقام وتشوف النتيجة.',p:'صفحة تشرح مشروعك: تغيّر الرقم وتشوف النتيجة تتحرك، على الموبايل والحاسبة.',sim:1,
- do:['محاكي 3D أو رسم متحرك','حسابات ومعادلات مشروعك','عربي وإنكليزي','يشتغل على الموبايل والحاسبة'],need:['موضوع المشروع','المعادلات أو القيم','الأرقام اللي يغيّرها المستخدم'],step:['تشرح الفكرة والمعادلات','نسوي نسخة أولى وتجربها','نعدل حسب ملاحظاتك','تستلم رابط يشتغل'],
- q:[['topic','موضوع المشروع','text','جسر متحرك، شبكة فايبر…'],['vars','شنو يغيّر المستخدم؟','text','السرعة، الوزن، المسافة…'],lang,['three','شكل العرض','pick',['3D','رسم 2D','ما أعرف']]]},
-web:{n:'المواقع',s:'موقع يعرض شغلك أو مشروعك.',p:'موقع يعرض شغلك أو مشروعك، مرتب على الموبايل والحاسبة. هذا الموقع نفسه من شغلنا.',
- do:['موقع يعرض أعمالك','صفحة تفاصيل منتجاتك','صفحة لمشروع التخرج','عربي وإنكليزي'],need:['شنو ينعرض بالموقع','صور ونصوص، إذا عندك','الشعار والألوان، إذا موجودة'],step:['تحچي لنا شنو تحتاج','نسوي نسخة تجريبية وتشوفها','نعدل حسب ملاحظاتك','ننشره وتستلم الرابط'],
- q:[['kind','نوع الموقع','pick',['عرض أعمال','عرض منتجات','صفحة مشروع','شي ثاني']],['show','شنو ينعرض بيه؟','text','أعمالي وتفاصيلها…'],lang,['brand','عندك شعار وألوان؟','pick',['إي','لا، سووه لي']]]}};
+ tools:[['dBrd','افحص ملفات البورد'],['dBat','كم تشتغل البطارية']],
+ ex:[['uno1.jpg','أردوينو وشاشة','ويا حامل بطاريات'],['uno2.jpg','أردوينو وحساسات','شاشة وحساس حرارة وحساس غاز'],['solar.jpg','لوح شمسي متحرك','قاعدة مطبوعة وأردوينو']]},
+print:{n:'تصميم القطع والطباعة 3D',t:'قطع وطباعة 3D',s:'من فكرة أو صورة أو ملف، لقطعة بيدك.',k:['design','print','product'],p:'عندك فكرة أو ملف أو قطعة مكسورة؟ نصممها وتشوفها، وبعدها نطبعها. القطعة الوحدة لحد ‎225×225×265‎ ملم، والأكبر نقسمها ونركبها.',
+ do:['تصميم من صورة أو رسمة أو قطعة مكسورة','علب وحوامل وقطع ميكانيكية','طباعة ملفك، قطعة وحدة أو كمية','قطع غيار وهدايا ومجسمات'],need:['ملف 3D، أو صورة، أو رسمة ويا القياسات','وين تنستخدم: شمس، حرارة، لو وزن','اللون والعدد'],step:['تدز الفكرة أو الملف','نصمم أو نفحص، وتشوف الشكل والسعر','نطبعها بعد موافقتك','توصلك، وتدفع عند الاستلام'],
+ tools:[['dBox','صمم علبتك'],['dMat','اختار الخامة'],['dDir','اتجاه الطباعة'],['dTip','جهّز ملفك']],
+ ex:[['printer.mp4','الطابعة وهي تشتغل','Elegoo Neptune 4 Pro'],['case.jpg','علبة جهاز','تصميم 3D'],['parts.jpg','قطع قبل التركيب','مسننات ومفاصل وقواعد'],['chassis.jpg','هيكل مشروع','مطبوع ومركب']]},
+sim:{n:'المحاكيات والمواقع',t:'محاكيات ومواقع',s:'محاكي يشرح مشروعك، وموقع يعرض شغلك.',k:['sim','web'],p:'صفحة تغيّر بيها الأرقام وتشوف النتيجة تتحرك، أو موقع مرتب يعرض شغلك. على الموبايل والحاسبة.',
+ do:['محاكي 3D أو رسم متحرك لمشروعك','موقع يعرض أعمالك أو منتجاتك','صفحة لمشروع التخرج','عربي وإنكليزي'],need:['موضوع المشروع أو الموقع','للمحاكي: المعادلات والأرقام','للموقع: الصور والنصوص والشعار'],step:['تشرح لنا الفكرة','نسوي نسخة أولى وتجربها','نعدل حسب ملاحظاتك','تستلم رابط يشتغل'],
+ tools:[['dSim','جرّب محاكي'],['dWeb','شوف شكل موقعك']]}};
+Object.setPrototypeOf(GR,null);/* earlier addresses still open the right section */
+const OLD={__proto__:null,design:'print',product:'print',web:'sim'},grp=k=>Object.keys(GR).find(g=>GR[g].k.includes(k)),TL={};
 const WK=[['bridge.jpg','جسر متحرك','مطبوع قطعة قطعة، ويا محركات وبطاريات'],['printer.mp4','الطابعة وهي تشتغل','Elegoo Neptune 4 Pro'],['parts.jpg','قطع قبل التركيب','مسننات ومفاصل وقواعد'],['chassis.jpg','هيكل مشروع','مطبوع ومركب، بمفاصل على سيرفو'],['solar.jpg','لوح شمسي متحرك','قاعدة ومسنن مطبوعين، وأردوينو'],['uno1.jpg','أردوينو وشاشة','ويا حامل بطاريات'],['uno2.jpg','أردوينو وحساسات','شاشة وحساس حرارة وحساس غاز'],['case.jpg','علبة جهاز','تصميم 3D'],['p-robot.webp','برغي','روبوت مكتب من تصميمنا، تصميم 3D']];
 Object.setPrototypeOf(SV,null);/* an address such as #constructor is not a section */
 const GOV=['بغداد','البصرة','نينوى','أربيل','السليمانية','دهوك','حلبجة','كركوك','صلاح الدين','ديالى','الأنبار','بابل','كربلاء','النجف','واسط','القادسية','المثنى','ذي قار','ميسان'];
@@ -39,28 +39,31 @@ window.claude?.hot?.snapshot?.(()=>S);
 const ans=()=>S.a[S.svc]||(S.a[S.svc]={});
 
 /* on our own hosting each section has a real address (/print), so a search engine can list it; elsewhere it is #print */
-const PG=document.documentElement.hasAttribute('data-pages'),TT=PG&&document.title.split('|').pop().trim(),KN=k=>k==='home'||!!SV[k]||['work','order','check','faq'].includes(k),U=k=>PG?(k==='home'?'./':k):'#'+k;
+const PG=document.documentElement.hasAttribute('data-pages'),TT=PG&&document.title.split('|').pop().trim(),KN=k=>k==='home'||!!GR[k]||!!OLD[k]||['work','order','check','faq'].includes(k),U=k=>PG?(k==='home'?'./':k):'#'+k;
 const NM={work:'شغلنا',order:'الطلب',check:'افحص ملف 3D',faq:'أسئلة تتكرر'};
-function here(){const h=location.hash.slice(1);if(!PG)return h;if(h&&KN(h)){history.replaceState(null,'',new URL(U(h),document.baseURI));return h}const p=location.pathname.slice(new URL(document.baseURI).pathname.length).split('/')[0].replace(/\.html$/,'');return KN(p)?p:'home'}
+function here(){const h=location.hash.slice(1);if(!PG)return h;if(h&&KN(h)){history.replaceState(null,'',new URL(U(OLD[h]||h),document.baseURI));return h}const p=location.pathname.slice(new URL(document.baseURI).pathname.length).split('/')[0].replace(/\.html$/,'');return KN(p)?p:'home'}
 function go(k){if(!PG){if(location.hash==='#'+k)route();else location.hash=k;return}const u=new URL(U(k),document.baseURI);if(u.pathname!==location.pathname)history.pushState(null,'',u);route()}
 if(PG){addEventListener('popstate',()=>route());document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target)return;const u=new URL(a.href),b=new URL(document.baseURI);if(u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return;const k=u.pathname.slice(b.pathname.length).replace(/(\.html|\/)$/,'')||'home';if(KN(k)){e.preventDefault();go(k)}})}
 /* ---- pages: one address each ---- */
 const pos={'uno1.jpg':'50% 0%','uno2.jpg':'50% 100%'};
 const pics=l=>l.map(([f,n,p])=>`<figure>${f.endsWith('mp4')?`<div class="vid"><video src="img/${f}" poster="img/printer.jpg" muted loop playsinline preload="none"></video><button type="button">شغّل المقطع</button></div>`:`<img src="img/${f}" alt="${n}" loading="lazy"${pos[f]?` style="object-position:${pos[f]}"`:''}>`}<figcaption><b>${n}</b><span>${/^[A-Z]/.test(p)?`<bdi>${p}</bdi>`:p}</span></figcaption></figure>`).join('');
-$('boxes').innerHTML=Object.entries(SV).map(([k,v])=>`<a href="${U(k)}"><img src="img/s-${k}.webp" alt=""><div><h2>${v.n}</h2><p>${v.s}</p></div></a>`).join('');
-$('tabs').innerHTML=Object.entries(SV).map(([k,v])=>`<a href="${U(k)}" data-t="${k}">${v.n}</a>`).join('');$('ph').innerHTML=pics(WK);
+$('boxes').innerHTML=Object.entries(GR).map(([k,v])=>`<a href="${U(k)}"><img src="img/s-${k}.webp" alt=""><div><h2>${v.n}</h2><p>${v.s}</p></div></a>`).join('');
+$('tabs').innerHTML=Object.entries(GR).map(([k,v])=>`<a href="${U(k)}" data-t="${k}">${v.t}</a>`).join('');$('ph').innerHTML=pics(WK);
 document.addEventListener('click',e=>{const b=e.target.closest('.vid button');if(!b)return;const v=b.previousElementSibling;if(v.paused){v.play().catch(()=>{});b.textContent='وقّف'}else{v.pause();b.textContent='شغّل المقطع'}});
 let scene=null,cur='';
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-function detail(k){const v=SV[k];cur=k;$('dT').textContent=v.n;$('dP').textContent=v.p;$('dDo').innerHTML=li(v.do);$('dNeed').innerHTML=li(v.need);$('dStep').innerHTML=v.step.map(x=>`<li><span>${x}</span></li>`).join('');$('dMat').hidden=!v.mat;$('dSim').hidden=!v.sim;$('dTip').hidden=k!=='print';$('dBat').hidden=k!=='pcb';$('dBox').hidden=k!=='design';$('dDir').hidden=k!=='print';$('dBrd').hidden=k!=='pcb';$('dWeb').hidden=k!=='web';$('dEx').hidden=!v.ex;$('dPics').className='pics'+(v.ex?.length===4?' four':'');$('dPics').innerHTML=v.ex?pics(v.ex):'';$('glP').src=`img/s-${k}.webp`;
- for(const t of $('tabs').children){if(t.dataset.t===k){t.setAttribute('aria-current','page');$('tabs').scrollLeft+=t.getBoundingClientRect().left-$('tabs').getBoundingClientRect().left-($('tabs').clientWidth-t.offsetWidth)/2}else t.removeAttribute('aria-current')}
- if(v.sim){bridge();fiber()}play()}
+const TOOLS=Object.values(GR).flatMap(g=>g.tools.map(t=>t[0]));
+function tool(id){if(!cur||!GR[cur].tools.some(t=>t[0]===id))return;TL[cur]=id;for(const t of TOOLS)$(t).hidden=t!==id;for(const b of $('dTl').children)if(b.dataset.tool)b.setAttribute('aria-pressed',b.dataset.tool===id);if(id==='dSim'){bridge();fiber()}}
+$('dTl').onclick=e=>{const b=e.target.closest('[data-tool]');if(b)tool(b.dataset.tool)};
+function detail(k){const v=GR[k];cur=k;$('dT').textContent=v.n;$('dP').textContent=v.p;$('dDo').innerHTML=li(v.do);$('dNeed').innerHTML=li(v.need);$('dStep').innerHTML=v.step.map(x=>`<li><span>${x}</span></li>`).join('');$('dEx').hidden=!v.ex;$('dPics').className='pics'+(v.ex?.length===4?' four':'');$('dPics').innerHTML=v.ex?pics(v.ex):'';$('glP').src=`img/s-${k}.webp`;
+ $('dTl').innerHTML=v.tools.map(([id,n])=>`<button type="button" data-tool="${id}">${n}</button>`).join('')+(k==='print'?`<a href="${U('check')}">افحص ملف 3D</a>`:'');tool(TL[k]||v.tools[0][0]);
+ for(const t of $('tabs').children)t.dataset.t===k?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');play()}
 function play(){if(scene&&cur)scene.show(cur).then(()=>$('gl').classList.add('on')).catch(()=>{});else if(!scene&&window.iqReady&&cur)boot()}
 function boot(){try{scene=iqScene($('gl'));window.iqS=scene;play()}catch(e){scene=null;$('gl').querySelector('canvas')?.remove();window.iqReady=0}}
 window.iq3d=()=>{const s=document.createElement('script');s.src='scene.js';s.onload=()=>{window.iqReady=1;play()};document.body.append(s)};
 {const t=document.createElement('script');t.src='lib/three.min.js';t.onload=()=>{iq3d();dispatchEvent(new Event('iq3d'))};document.body.append(t)}
-function route(first){const h=here(),v=SV[h]?'svc':['work','order','check','faq'].includes(h)?h:'home';for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;for(const a of document.querySelectorAll('[data-nav]'))a.dataset.nav===(v==='svc'?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- if(v==='svc'){if(!first||S.svc==='design'&&!Object.keys(S.a).length)S.svc=h;detail(h)}else cur='';window.dispatchEvent(new CustomEvent('iqview',{detail:v}));if(v==='order'){form();out()}if(PG&&first!==true)document.title=(h==='home'||!KN(h)?'':(SV[h]?.n||NM[h])+' | ')+TT;if(first!==true){scrollTo(0,0);document.querySelector(`[data-view=${v}] h1`).focus({preventScroll:true})}}
+function route(first){const h0=here(),h=OLD[h0]||h0,v=GR[h]?'svc':['work','order','check','faq'].includes(h)?h:'home';for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;for(const a of document.querySelectorAll('[data-nav]'))a.dataset.nav===(v==='svc'?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ if(v==='svc'){if(!GR[h].k.includes(S.svc)||OLD[h0])S.svc=SV[h0]&&OLD[h0]?h0:GR[h].k[0];detail(h)}else cur='';window.dispatchEvent(new CustomEvent('iqview',{detail:v}));if(v==='order'){form();out()}if(PG&&first!==true)document.title=(h==='home'||!KN(h)?'':(GR[h]?.n||NM[h])+' | ')+TT;if(first!==true){scrollTo(0,0);document.querySelector(`[data-view=${v}] h1`).focus({preventScroll:true})}}
 if(!PG)addEventListener('hashchange',()=>route());else addEventListener('hashchange',()=>{if(KN(location.hash.slice(1)))route()});
 
 /* ---- order form ---- */
@@ -71,17 +74,17 @@ const field=([id,l,t,x])=>{const v=ans()[id];
  return`<div class="f${t==='text'&&id!=='col'?' w':''}"><label for="q-${id}">${l}</label><input id="q-${id}" data-q="${id}" maxlength="200" ${t==='num'?'inputmode="numeric"':''} placeholder="${x||''}" value="${esc(v||'')}"></div>`};
 const OPT=['col','brand','also','three','pow'];let more=false;
 function form(){const q=SV[S.svc].q,f=S.file&&['print','design','product'].includes(S.svc);
- $('form').innerHTML=`<fieldset class="f"><legend>القسم</legend><div class="ch">${Object.entries(SV).map(([k,v])=>`<button type="button" id="k-${k}" data-svc="${k}" aria-pressed="${k===S.svc}">${v.n}</button>`).join('')}</div></fieldset>`+(f?`<div class="fc"><span><b>ملفك: <bdi>${esc(S.file.name)}</bdi></b><br>القياس والوزن ينضافون للرسالة</span><button type="button" id="rmf" data-rmf="1">شيله</button></div>`:'')+q.filter(x=>!OPT.includes(x[0])).map(field).join('')
+ $('form').innerHTML=`<fieldset class="f"><legend>القسم</legend><div class="ch">${Object.entries(GR).map(([k,v])=>`<button type="button" id="g-${k}" data-gr="${k}" aria-pressed="${v.k.includes(S.svc)}">${v.n}</button>`).join('')}</div></fieldset>`+(GR[grp(S.svc)].k.length>1?`<fieldset class="f"><legend>شنو تحتاج؟</legend><div class="ch">${GR[grp(S.svc)].k.map(k=>`<button type="button" id="k-${k}" data-svc="${k}" aria-pressed="${k===S.svc}">${SV[k].n}</button>`).join('')}</div></fieldset>`:'')+(f?`<div class="fc"><span><b>ملفك: <bdi>${esc(S.file.name)}</bdi></b><br>القياس والوزن ينضافون للرسالة</span><button type="button" id="rmf" data-rmf="1">شيله</button></div>`:'')+q.filter(x=>!OPT.includes(x[0])).map(field).join('')
  +`<div class="f"><label for="name">اسمك</label><input id="name" maxlength="60" data-s="name" autocomplete="name" value="${esc(S.name)}"></div><div class="f"><label for="gov">المحافظة</label><select id="gov" data-s="gov"><option value="">اختار</option>${GOV.map(g=>`<option${g===S.gov?' selected':''}>${g}</option>`).join('')}</select></div>`
  +`<details id="more"${more||S.day||S.note||OPT.some(k=>ans()[k])?' open':''}><summary>تفاصيل اختيارية</summary><div>${q.filter(x=>OPT.includes(x[0])).map(field).join('')}<div class="f"><label for="day">تحتاجه يوم</label><input type="date" id="day" data-s="day" value="${esc(S.day)}"></div><div class="f"><label for="note">ملاحظات</label><textarea id="note" maxlength="600" data-s="note" placeholder="أي شي لازم نعرفه">${esc(S.note)}</textarea></div></div></details>`;$('more').ontoggle=e=>more=e.target.open;fit()}
 const num=s=>parseFloat(String(s||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace('٫','.'))||0;
 function fit(){const e=$('fit');if(!e)return;const d=(ans().dim||[]).map(num).filter(Boolean).sort((a,b)=>a-b);e.textContent=d.length<3?'ما تعرفه بالضبط؟ اكتب التقريبي.':(d[2]<=265&&d[1]<=225&&d[0]<=225)?'ينطبع قطعة وحدة.':'أكبر من الطابعة، نقسمه لقطع ونركبه.'}
 $('form').onsubmit=e=>e.preventDefault();
 $('form').oninput=$('form').onchange=e=>{const t=e.target,{q,i,s}=t.dataset;if(s)S[s]=t.value;else if(q==='dim'){const d=ans().dim||(ans().dim=[]);d[i]=t.value;fit()}else if(q)ans()[q]=t.value;out()};
-$('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.id;if(b.dataset.rmf)S.file=null;else if(b.dataset.svc)S.svc=b.dataset.svc;else{const w=b.parentElement,q=w.dataset.q,v=b.dataset.v,A=ans();if('m'in w.dataset){const l=A[q]||[];A[q]=l.includes(v)?l.filter(x=>x!==v):[...l,v]}else A[q]=A[q]===v?undefined:v}form();out();$(id)?.focus({preventScroll:true})};
+$('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.id;if(b.dataset.rmf)S.file=null;else if(b.dataset.gr){if(grp(S.svc)!==b.dataset.gr)S.svc=GR[b.dataset.gr].k[0]}else if(b.dataset.svc)S.svc=b.dataset.svc;else{const w=b.parentElement,q=w.dataset.q,v=b.dataset.v,A=ans();if('m'in w.dataset){const l=A[q]||[];A[q]=l.includes(v)?l.filter(x=>x!==v):[...l,v]}else A[q]=A[q]===v?undefined:v}form();out();$(id)?.focus({preventScroll:true})};
 
 /* ---- the message ---- */
-function out(){const v=SV[S.svc],A=ans(),L=['السلام عليكم، أريد أطلب من موقعكم','',`القسم: ${v.n}`],miss=[];
+function out(){const v=SV[S.svc],A=ans(),L=['السلام عليكم، أريد أطلب من موقعكم','',`القسم: ${GR[grp(S.svc)].n}`],miss=[];if(GR[grp(S.svc)].k.length>1)L.push(`المطلوب: ${v.n}`);
  const F=S.file&&['print','design','product'].includes(S.svc)?S.file:null;for(const[id,l,t]of v.q){if(F&&id==='dim')continue;let x=A[id];if(t==='dim'){x=(x||[]).filter(y=>y&&y.trim());x=x.length?'‎'+x.join('×')+'‎ ملم':''}else if(Array.isArray(x))x=x.join('، ');x=(x||'').trim();const n=l.replace('؟','').replace(' بالملم','');if(x)L.push(`${n.replace(/^عندك/,'عندي')}: ${x}`);else if(!['col','brand','also','three','pow'].includes(id))miss.push(n)}
  if(F)L.push(`الملف: ${F.name}`,`قياسه: ‎${F.dim.join('×')}‎ ملم`,`وزنه التقريبي: ${F.w[A.mat]||F.w['PLA+']} غم للقطعة`)
  L.push('');if(S.name.trim())L.push(`الاسم: ${S.name.trim()}`);else miss.push('اسمك');if(S.gov)L.push(`المحافظة: ${S.gov}`);else miss.push('المحافظة');if(S.day){const d=S.day.split('-');L.push(`أحتاجه يوم: ${+d[2]}/${+d[1]}/${d[0]}`)}if(S.note.trim())L.push(`ملاحظات: ${S.note.trim()}`);
@@ -127,7 +130,7 @@ for(const i of['fD','fC','fW'])$(i).oninput=fiber;
 
 let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{bridge();fiber()})});
 /* ---- what the adviser may use ---- */
-window.iqSite={get file(){return S.file},set file(f){S.file=f&&{...f,name:tidy(f.name,80)};save()},get bot(){return S.bot},set bot(b){S.bot=b;save()},section:()=>cur?[cur,SV[cur].n]:null,name:k=>SV[k].n,fill(k,x,tip){S.svc=k;S.a[k]={...x};const own=S.note.split('\n').filter(l=>!l.startsWith('نبضة:')).join('\n').trim();S.note=[own,tip&&'نبضة: '+tip].filter(Boolean).join('\n');save();go('order')},go,box(w,d,h){window.dispatchEvent(new CustomEvent('iqbox',{detail:[w,d,h]}));go('design');$('dBox').scrollIntoView({block:'start'})}};
+window.iqSite={get file(){return S.file},set file(f){S.file=f&&{...f,name:tidy(f.name,80)};save()},get bot(){return S.bot},set bot(b){S.bot=b;save()},section:()=>cur?[cur,GR[cur].n]:null,name:k=>SV[k].n,fill(k,x,tip){S.svc=k;S.a[k]={...x};const own=S.note.split('\n').filter(l=>!l.startsWith('نبضة:')).join('\n').trim();S.note=[own,tip&&'نبضة: '+tip].filter(Boolean).join('\n');save();go('order')},go,box(w,d,h){window.dispatchEvent(new CustomEvent('iqbox',{detail:[w,d,h]}));go('print');tool('dBox');$('dBox').scrollIntoView({block:'start'})}};
 /* ---- start ---- */
 function start(d){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}S=ok(d)||ok(o)||S;route(true);window.iqNabda?.boot();window.dispatchEvent(new Event('iqstart'))}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

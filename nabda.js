@@ -18,7 +18,7 @@ const FAQ=[
 [/فرق.*(خام|ماد)|شنو (الخام|pla|petg|abs)|انواع الخام/,'عندنا ثلاث خامات:\nPLA+ للأغراض داخل البيت.\nPETG للشمس والرطوبة.\nABS للحرارة الأعلى.'],
 [/stl|step|3mf|صيغ|امتداد/,'الملفات اللي نطبع منها: STL و STEP و 3MF. ما عندك ملف؟ صورة ويا القياسات تكفي.'],
 [/افحص|فحص.*ملف|وزن.*ملف/,'بالموقع أكو "افحص ملفك": تختار ملفك، ويطلع القياس والوزن التقريبي وإذا ينطبع.'],
-[/جيربر|gerber|kicad|easyeda|ملفات? ?(ال)?بورد/i,'بقسم الإلكترونيك أكو فحص لملفات البورد: تختار ملف Gerber، ويطلع القياس والطبقات والثقوب وإذا ناقص شي.'],
+[/جيربر|gerber|kicad|easyeda|ملفات? ?(ال)?بورد/i,'بقسم PCB أكو فحص لملفات البورد: تختار ملف Gerber، ويطلع القياس والطبقات والثقوب وإذا ناقص شي.'],
 [/سري|خصوص|احد يشوف|تنشر/,'فحص الملف يصير بمتصفحك، وما ينرفع. ملفك توصلنا نسخته بس إذا أنت دزيته بالواتساب.'],
 [/اكبر|حجم.*طابع|كياس الطابع|قياس الطابع/,'القطعة الوحدة لحد 225×225×265 ملم. الأكبر نقسمها ونركبها.'],
 [/شكرا|عاشت|ممنون|تسلم/,'تدلل.']];
@@ -29,6 +29,7 @@ const N={
 start:{t:'هلا بيك، آني نبضة. شنو تريد تسوي؟\nاكتبها بكلامك، أو اختار:',ph:'مثلاً: حامل للراوتر',o:()=>{const c=W.section();return[...(c?[[`ساعدني بقسم ${c[1]}`,'sec-'+c[0]]]:[]),['انكسرت عندي قطعة','broken'],['شي للبيت أو المكتب','home'],['هدية أو مجسم','gift'],['عندي ملف 3D','file'],['مشروع تخرج','project'],['دائرة أو أردوينو','elec'],['محاكي','sim'],['موقع','web'],['ما أعرف','unsure']]}},
 unsure:{t:'بسيطة. بالنهاية شنو تريد تستلم؟',o:[['قطعة ألزمها بيدي','home'],['دائرة تشتغل','elec'],['صفحة تنفتح بالموبايل','page']]},
 page:{t:'الصفحة شنو تسوي؟',o:[['تعرض شغلي أو معلومات','web'],['تحسب وتتحرك حسب الأرقام','sim']]},
+parts:{t:'تمام. شنو عندك هسه؟',o:[['ملف 3D جاهز','file'],['قطعة مكسورة','broken'],['صورة أو فكرة','broken0'],['أريد هدية أو مجسم','gift']]},
 project:{t:'حلو. أول شي نبدي بيه لمشروعك، شنو؟',o:[['هيكل أو قطع مطبوعة','broken0'],['الإلكترونيك','elec'],['محاكي يشرح الفكرة','sim'],['موقع للمشروع','web']]},
 shape:{t:'أي شكل أقرب للي ببالك؟',o:[['علبة أو غطاء','علبة أو غطاء',I.box,/علب|غطا|صندوق/],['حامل أو تعليگة','حامل أو تعليگة',I.hook,/حامل|تعليك|حمال|ستاند/],['مسنن أو قطعة تتحرك','مسنن أو قطعة تتحرك',I.gear,/مسنن|يتحرك|مفصل/],['مجسم','مجسم',I.fig,/مجسم|شخصي/],['شكل ثاني','شكل ثاني',I.any]],free:1,ph:'أو اوصف الشكل'},
 src:{t:'شنو عندك منها؟',o:[['ملف 3D جاهز','file',0,/ملف|stl/],['صورة','photo',0,/صور/],['رسمة ويا القياسات','sketch',0,/رسم/],['القطعة المكسورة نفسها','broken',0,/مكسور|كطع|قطع/],['بس الفكرة','idea',0,/فكر|ماكو|ما عندي/]]},
@@ -74,12 +75,12 @@ const say=(t,who='b')=>B.log.push([who,t]),keep=()=>{W.bot={B,H:H.slice(-12)}};
 function ask(n){B.n=n;B.pick=[];if(n!=='end')say(N[n].t)}
 function next(){const ch=CHAIN[B.c],n=ch.find(q=>B.d[q]===undefined);if(n)ask(n);else{ask('end');say('خلصنا. هذا اللي أنصحك بيه:')}}
 function begin(k,text){const d=B.d;if(text&&text.length>3&&!['انكسرت عندي قطعة','عندي ملف 3D','مشروع تخرج'].includes(text))d.say=text;
- if(k.startsWith('sec-')){const s=k.slice(4);k={design:'broken0',print:'broken0',product:'home',pcb:'elec',sim:'sim',web:'web'}[s]}
+ if(k.startsWith('sec-')){const s=k.slice(4);k={print:'parts',pcb:'elec',sim:'page'}[s]||'unsure'}
  if(N[k])return ask(k);
  if(k==='elec'||k==='sim'||k==='web'){B.c=k;if(k==='sim'&&d.say){d.topic=d.say;delete d.say}if(k==='web'&&d.say){d.show=d.say;delete d.say}return next()}
  B.c='part';if(k==='file')d.src='file',d.shape=d.shape||'';if(k==='gift'){d.shape='مجسم';d.place='in';d.load='no'}if(k==='home')d.home=1;if(k==='broken')d.src='broken';
  if(d.say&&k!=='gift'){const m=N.shape.o.find(o=>o[3]?.test(norm(d.say)));if(m)d.shape=m[1]}next()}
-function take(v,label){const n=B.n;H.push(JSON.stringify(B));say(label,'u');if(['start','unsure','page','project'].includes(n))begin(v);else{B.d[n]=v;if(n==='size'&&Array.isArray(v)&&v.length===3)say(fits(v)?'زين، تنطبع قطعة وحدة.':'هذا أكبر من الطابعة، عادي، نقسمها ونركبها.');next()}draw()}
+function take(v,label){const n=B.n;H.push(JSON.stringify(B));say(label,'u');if(['start','unsure','page','project','parts'].includes(n))begin(v);else{B.d[n]=v;if(n==='size'&&Array.isArray(v)&&v.length===3)say(fits(v)?'زين، تنطبع قطعة وحدة.':'هذا أكبر من الطابعة، عادي، نقسمها ونركبها.');next()}draw()}
 function text(s){s=s.trim().slice(0,300);if(!s)return;const t=norm(s),n=B.n,q=N[n];
  if(NO.test(t)){H.push(JSON.stringify(B));say(s,'u');say('الأسلحة وقطعها ما نسويها. إذا عندك شي ثاني، آني حاضر.');return draw()}
  if(q){const m=(typeof q.o==='function'?[]:q.o).find(o=>o[3]?.test(t)||norm(o[0])===t);
